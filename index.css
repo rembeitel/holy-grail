@@ -1,0 +1,39 @@
+body {
+  display: grid;
+}
+
+.half {
+  min-height: 50vh;
+}
+
+.full {
+  min-height: 100vh;
+}
+
+@media (width >=600px) {
+  .half,
+  .full {
+    min-height: initial;
+  }
+  /*
+This media query is equivalent to the above, and probbaly more common
+@media(min-width:600px) 
+*/
+  body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-rows: 1fr 5fr 1fr;
+  }
+
+  header,
+  footer {
+    grid-column: 1 / -1;
+  }
+
+  main {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+  }
+}
